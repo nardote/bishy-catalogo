@@ -11,9 +11,6 @@ importers:
       next:
         specifier: ^16.2.0
         version: 16.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      nodemailer:
-        specifier: ^8.0.0
-        version: 8.0.11
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -289,10 +286,6 @@ packages:
         optional: true
       sass:
         optional: true
-
-  nodemailer@8.0.11:
-    resolution: {integrity: sha512-nrO/pDAUKl+wXX+lx16tDLbnm0fW6sK/x8mgohaCpg+CdCEl482bD4tCuAZk2DyliruiNTIZxRCoWkDqJEnAiA==}
-    engines: {node: '>=6.0.0'}
 
   pg-cloudflare@1.4.1:
     resolution: {integrity: sha512-6PQbsFWZcp9EmJEwy5cGQ2La+AMWpP46lgbb8X+U/XsHIUweYDNCpeuKck5RxL2MdVFi7krbbEi5nX4Zh7JhrQ==}
@@ -584,8 +577,6 @@ snapshots:
       - '@babel/core'
       - '@types/node'
       - babel-plugin-macros
-
-  nodemailer@8.0.11: {}
 
   pg-cloudflare@1.4.1:
     optional: true
