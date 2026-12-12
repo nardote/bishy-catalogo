@@ -9,14 +9,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "db:setup": "node --env-file-if-exists=.env.local scripts/setup-db.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "next": "^16.2.0",
-    "pg": "^8.16.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "mongodb": "^6.20.0"
   },
   "packageManager": "pnpm@11.25.0"
 }

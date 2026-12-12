@@ -23,9 +23,9 @@ export async function GET(request) {
     'Set-Cookie': cookie + '=' + randomUUID() + '; Path=/; Max-Age=86400; HttpOnly; SameSite=Strict' +
       (request.nextUrl.protocol === 'https:' ? '; Secure' : '')
   };
-  if (process.env.DATABASE_URL) {
+  if (process.env.MONGODB_URI) {
     try {
-      return json(await catalog(database()), 200, headers);
+      return json(await catalog(await database()), 200, headers);
     } catch (error) {
       console.error('Falló la lectura del stock:', error.code ?? error.name);
     }
@@ -51,7 +51,7 @@ export async function POST(request) {
   try {
     const mail = reservationMailer();
     if (!mail) return json({error:'El correo de reservas todavía no está configurado.'}, 503);
-    const db = database();
+    const db = await database();
     const {status, order} = await reserve(db, id, cart, items);
     if (!order) return json({
       error: status === 410 ? 'La reserva venció. Revisá la selección y volvé a reservar.'
@@ -59,31 +59,31 @@ export async function POST(request) {
       products: await catalog(db)
     }, status);
 
-    if (!order.mail_sent_at) {
-      const claim = await db.query(`
-        UPDATE bishu_orders SET mail_claimed_until = NOW() + INTERVAL '90 seconds'
-        WHERE id = $1 AND mail_sent_at IS NULL
-          AND (mail_claimed_until IS NULL OR mail_claimed_until <= NOW())
-      `, [id]);
-      if (claim.rowCount) {
+    const orders = db.collection('orders');
+    if (!order.mailSentAt) {
+      const claim = await orders.updateOne({
+        _id:id, mailSentAt:null,
+        $or:[{mailClaimedUntil:null}, {mailClaimedUntil:{$lte:new Date()}}]
+      }, {$set:{mailClaimedUntil:new Date(Date.now() + 90000)}});
+      if (claim.modifiedCount) {
         try {
           await mail(id, order.items);
         } catch (error) {
           console.error('Falló el correo de reserva:', error.code ?? error.name);
-          await db.query('UPDATE bishu_orders SET mail_claimed_until = NULL WHERE id = $1', [id]);
+          await orders.updateOne({_id:id}, {$unset:{mailClaimedUntil:1}});
           return json({error:'El stock quedó reservado. Volvé a tocar Reservar para reintentar el correo.',
             products: await catalog(db)}, 502);
         }
-        await db.query('UPDATE bishu_orders SET mail_sent_at = NOW(), mail_claimed_until = NULL WHERE id = $1', [id]);
+        await orders.updateOne({_id:id}, {$set:{mailSentAt:new Date()}, $unset:{mailClaimedUntil:1}});
       } else {
-        const {rows:[current]} = await db.query('SELECT mail_sent_at FROM bishu_orders WHERE id = $1', [id]);
-        if (!current?.mail_sent_at) {
+        const current = await orders.findOne({_id:id});
+        if (!current?.mailSentAt) {
           return json({error:'El aviso se está procesando. Probá de nuevo en unos segundos.'}, 503);
         }
       }
     }
 
-    return json({products:await catalog(db), expires:order.expires_at.getTime()});
+    return json({products:await catalog(db), expires:order.expiresAt.getTime()});
   } catch (error) {
     console.error('Falló la confirmación de la reserva:', error.code ?? error.name);
     return json({error:'No pudimos confirmar la solicitud. Volvé a intentar.'}, 503);
