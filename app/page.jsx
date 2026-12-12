@@ -22,7 +22,6 @@ export default function Catalogo() {
             <div className="cart-summary">
               <h2 id="cart-title">Tu selección</h2>
               <p id="cart-summary" aria-live="polite">Sin productos</p>
-              <p id="cart-note" hidden></p>
             </div>
             <div className="cart-actions">
               <button id="remove-single" hidden>Quitar</button>

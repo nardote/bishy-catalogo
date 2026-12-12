@@ -9,7 +9,6 @@ let messageTimer;
 const draftKey = 'bishu-seleccion';
 let draft = {};
 let reservationId;
-let confirmedUntil = 0;
 
 try {
   const saved = JSON.parse(localStorage.getItem(draftKey));
@@ -65,7 +64,6 @@ byId('reserve').onclick = async () => {
       throw new Error(data.error);
     }
     products = data.products;
-    confirmedUntil = data.expires;
     draft = {};
     reservationId = undefined;
     rememberSelection();
@@ -195,16 +193,8 @@ function renderCart() {
     line.append(thumbnail, info);
     return line;
   }));
-  renderReservationNote();
   byId('total').hidden = !selection.length;
   byId('total').textContent = 'Total ' + money.format(total);
-}
-
-function renderReservationNote() {
-  const remaining = Math.max(0, Math.ceil((confirmedUntil - Date.now()) / 60000));
-  const note = byId('cart-note');
-  note.hidden = !remaining;
-  note.textContent = 'Stock reservado por ' + remaining + (remaining === 1 ? ' minuto.' : ' minutos.');
 }
 
 function changeQuantity(item, quantity, focusId) {
@@ -249,7 +239,4 @@ resizeMasthead();
 
 byId('products').textContent = 'Cargando productos…';
 load();
-setInterval(() => {
-  renderReservationNote();
-  load();
-}, 5000);
+setInterval(load, 5000);

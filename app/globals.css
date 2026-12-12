@@ -49,7 +49,6 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
 .cart-summary { min-width: 0; overflow-wrap: anywhere; }
 .cart-summary h2 { font-size: 1.25rem; }
 .cart-summary p { margin: .12rem 0 0; }
-#cart-note { color: var(--muted); font-size: .875rem; }
 .cart-actions { display: flex; gap: .5rem; flex: none; }
 #cart-detail { max-height: 50dvh; overflow: auto; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 #cart-items { list-style: none; padding: 0; margin: 0; }
