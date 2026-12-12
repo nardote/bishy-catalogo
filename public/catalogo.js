@@ -90,7 +90,7 @@ contactForm.onsubmit = async event => {
     rememberSelection();
     contactDialog.close();
     contactForm.reset();
-    message('Reserva confirmada y aviso enviado por correo.');
+    byId('reservation-success').showModal();
   } catch (error) {
     contactError.textContent = error.message || 'No pudimos confirmar la reserva. Probá de nuevo.';
     contactError.hidden = false;

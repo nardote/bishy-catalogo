@@ -44,6 +44,12 @@ export default function Catalogo() {
           </div>
         </form>
       </dialog>
+      <dialog id="reservation-success" aria-labelledby="reservation-success-text">
+        <p id="reservation-success-text">Tu reserva ya fue realizada, pronto nos contactaremos.</p>
+        <form method="dialog" className="contact-actions">
+          <button className="primary">Cerrar</button>
+        </form>
+      </dialog>
       <Script src="/catalogo.js" strategy="afterInteractive" />
     </>
   );

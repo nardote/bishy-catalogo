@@ -70,14 +70,14 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
   .cart-actions { flex-direction: column-reverse; }
 }
 
-#contact-dialog {
+#contact-dialog, #reservation-success {
   width: min(28rem, calc(100% - 2rem));
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
   color: var(--ink);
 }
-#contact-dialog::backdrop { background: #212a2480; }
+#contact-dialog::backdrop, #reservation-success::backdrop { background: #212a2480; }
 #contact-form label { display: grid; gap: .25rem; margin-top: .9rem; }
 #contact-form input {
   width: 100%;
