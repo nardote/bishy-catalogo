@@ -48,11 +48,20 @@ export async function POST(request) {
     return json({error:'Revisá los productos y las cantidades de tu selección.'}, 400);
   }
 
+  const name = typeof body.contact?.name === 'string' ? body.contact.name.trim() : '';
+  const phone = typeof body.contact?.phone === 'string' ? body.contact.phone.trim() : '';
+  const digits = phone.replace(/\D/g, '').length;
+  if (!name || name.length > 100 || /[\r\n]/.test(name) ||
+      !/^[+0-9(). -]{1,40}$/.test(phone) || digits < 6 || digits > 20) {
+    return json({error:'Ingresá tu nombre y un teléfono válido.'}, 400);
+  }
+  const contact = {name, phone};
+
   try {
     const mail = reservationMailer();
     if (!mail) return json({error:'El correo de reservas todavía no está configurado.'}, 503);
     const db = await database();
-    const {status, order} = await reserve(db, id, cart, items);
+    const {status, order} = await reserve(db, id, cart, items, contact);
     if (!order) return json({
       error: status === 410 ? 'La reserva venció. Revisá la selección y volvé a reservar.'
         : 'Cambió la disponibilidad. Revisá las cantidades antes de reservar.',
@@ -67,7 +76,7 @@ export async function POST(request) {
       }, {$set:{mailClaimedUntil:new Date(Date.now() + 90000)}});
       if (claim.modifiedCount) {
         try {
-          await mail(id, order.items);
+          await mail(id, order.items, order.contact ?? contact);
         } catch (error) {
           console.error('Falló el correo de reserva:', error.code ?? error.name);
           await orders.updateOne({_id:id}, {$unset:{mailClaimedUntil:1}});

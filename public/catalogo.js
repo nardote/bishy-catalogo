@@ -40,9 +40,30 @@ byId('remove-single').onclick = () => {
   if (item) changeQuantity(item, 0);
 };
 
-byId('reserve').onclick = async () => {
+const contactDialog = byId('contact-dialog');
+const contactForm = byId('contact-form');
+const contactError = byId('contact-error');
+const contactSubmit = byId('contact-submit');
+const contactCancel = byId('contact-cancel');
+
+byId('reserve').onclick = () => {
+  contactError.hidden = true;
+  contactDialog.showModal();
+};
+contactCancel.onclick = () => contactDialog.close();
+contactDialog.addEventListener('cancel', event => {
+  if (busy) event.preventDefault();
+});
+
+contactForm.onsubmit = async event => {
+  event.preventDefault();
   const selection = activeSelection();
   if (busy || !selection.length) return;
+  const fields = new FormData(contactForm);
+  const contact = {name:fields.get('name').trim(), phone:fields.get('phone').trim()};
+  contactError.hidden = true;
+  contactSubmit.disabled = true;
+  contactCancel.disabled = true;
   busy = true;
   catalogRead?.abort();
   reservationId ??= crypto.randomUUID();
@@ -51,7 +72,7 @@ byId('reserve').onclick = async () => {
   try {
     const response = await fetch('/api/catalogo', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'reserve', id:reservationId,
+      body:JSON.stringify({action:'reserve', id:reservationId, contact,
         items:selection.map(({id, quantity}) => ({id, quantity}))})
     });
     const data = await response.json();
@@ -67,10 +88,15 @@ byId('reserve').onclick = async () => {
     draft = {};
     reservationId = undefined;
     rememberSelection();
+    contactDialog.close();
+    contactForm.reset();
     message('Reserva confirmada y aviso enviado por correo.');
   } catch (error) {
-    message(error.message || 'No pudimos confirmar la reserva. Probá de nuevo.');
+    contactError.textContent = error.message || 'No pudimos confirmar la reserva. Probá de nuevo.';
+    contactError.hidden = false;
   } finally {
+    contactSubmit.disabled = false;
+    contactCancel.disabled = false;
     busy = false;
     render();
   }

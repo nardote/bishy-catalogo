@@ -31,6 +31,19 @@ export default function Catalogo() {
           </div>
         </div>
       </footer>
+      <dialog id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-help">
+        <form id="contact-form">
+          <h2 id="contact-title">Confirmá tu reserva</h2>
+          <p id="contact-help">Con estos datos nos contactamos con vos para concretar la entrega.</p>
+          <label>Nombre<input name="name" autoComplete="name" required maxLength={100} /></label>
+          <label>Teléfono<input name="phone" type="tel" autoComplete="tel" required maxLength={40} /></label>
+          <p id="contact-error" role="alert" hidden></p>
+          <div className="contact-actions">
+            <button id="contact-cancel" type="button">Cancelar</button>
+            <button id="contact-submit" type="submit" className="primary">Reservar</button>
+          </div>
+        </form>
+      </dialog>
       <Script src="/catalogo.js" strategy="afterInteractive" />
     </>
   );

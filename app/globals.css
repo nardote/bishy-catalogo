@@ -69,3 +69,22 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
   .cart-bar { align-items: end; }
   .cart-actions { flex-direction: column-reverse; }
 }
+
+#contact-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+}
+#contact-dialog::backdrop { background: #212a2480; }
+#contact-form label { display: grid; gap: .25rem; margin-top: .9rem; }
+#contact-form input {
+  width: 100%;
+  padding: .65rem .75rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+#contact-error { color: #82334d; }
+.contact-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.2rem; }
