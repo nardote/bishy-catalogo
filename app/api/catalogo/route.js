@@ -1,4 +1,5 @@
 import {randomUUID} from 'node:crypto';
+import {products} from '../../../lib/products.js';
 import {database} from '../../../lib/database.js';
 import {reservationMailer} from '../../../lib/mail.js';
 import {catalog, reserve, validateItems} from '../../../lib/reservations.js';
@@ -18,17 +19,21 @@ function cartId(request) {
 }
 
 export async function GET(request) {
-  try {
-    const existing = cartId(request);
-    const headers = existing ? {} : {
-      'Set-Cookie': cookie + '=' + randomUUID() + '; Path=/; Max-Age=86400; HttpOnly; SameSite=Strict' +
-        (request.nextUrl.protocol === 'https:' ? '; Secure' : '')
-    };
-    return json(await catalog(database()), 200, headers);
-  } catch (error) {
-    console.error('Falló la lectura del catálogo:', error.code ?? error.name);
-    return json({error:'No pudimos cargar el catálogo.'}, 503);
+  const headers = cartId(request) ? {} : {
+    'Set-Cookie': cookie + '=' + randomUUID() + '; Path=/; Max-Age=86400; HttpOnly; SameSite=Strict' +
+      (request.nextUrl.protocol === 'https:' ? '; Secure' : '')
+  };
+  if (process.env.DATABASE_URL) {
+    try {
+      return json(await catalog(database()), 200, headers);
+    } catch (error) {
+      console.error('Falló la lectura del stock:', error.code ?? error.name);
+    }
   }
+  const listing = products.map(({stock, ...product}) => ({
+    ...product, available: stock, stockPending: true
+  }));
+  return json(listing, 200, headers);
 }
 
 export async function POST(request) {

@@ -121,7 +121,7 @@ function render() {
     const availability = item.available
       ? item.available + (item.available === 1 ? ' disponible' : ' disponibles')
       : 'Sin stock';
-    row.append(summary, image, node('p', availability, 'availability'));
+    row.append(summary, image, node('p', item.stockPending ? 'Stock a confirmar' : availability, 'availability'));
     const quantity = draft[item.id] ?? 0;
     if (quantity > 0) {
       const controls = node('div', '', 'quantity-controls');
@@ -175,7 +175,9 @@ function renderCart() {
     : selection.length ? selection.length + ' productos' : 'Sin productos';
   byId('view-cart').hidden = selection.length < 2;
   byId('remove-single').hidden = selection.length !== 1;
-  byId('reserve').disabled = busy || !selection.length;
+  const pending = selection.some(item => item.stockPending);
+  byId('reserve').disabled = busy || !selection.length || pending;
+  byId('reserve').textContent = pending ? 'Reservas en pausa' : 'Reservar';
   byId('remove-single').disabled = busy;
   if (selection.length < 2) showCartDetails(false);
   byId('cart-items').replaceChildren(...selection.map(item => {
