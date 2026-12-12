@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+import {randomBytes, randomUUID} from 'node:crypto';
 import {products} from '../../../lib/products.js';
 import {database} from '../../../lib/database.js';
 import {reservationMailer} from '../../../lib/mail.js';
@@ -70,13 +70,16 @@ export async function POST(request) {
 
     const orders = db.collection('orders');
     if (!order.mailSentAt) {
+      const cancelToken = order.cancelToken ?? randomBytes(32).toString('hex');
       const claim = await orders.updateOne({
-        _id:id, mailSentAt:null,
+        _id:id, mailSentAt:null, cancelledAt:null,
         $or:[{mailClaimedUntil:null}, {mailClaimedUntil:{$lte:new Date()}}]
-      }, {$set:{mailClaimedUntil:new Date(Date.now() + 90000)}});
+      }, {$set:{cancelToken, mailClaimedUntil:new Date(Date.now() + 90000)}});
       if (claim.modifiedCount) {
         try {
-          await mail(id, order.items, order.contact ?? contact);
+          const cancelUrl = new URL('/reservas/cancelar', request.nextUrl.origin);
+          cancelUrl.search = new URLSearchParams({id, token:cancelToken}).toString();
+          await mail(id, order.items, order.contact ?? contact, cancelUrl.href);
         } catch (error) {
           console.error('Falló el correo de reserva:', error.code ?? error.name);
           await orders.updateOne({_id:id}, {$unset:{mailClaimedUntil:1}});
