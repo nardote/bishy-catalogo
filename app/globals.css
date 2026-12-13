@@ -17,7 +17,7 @@ main { padding-top: .85rem; padding-bottom: calc(10.5rem + env(safe-area-inset-b
 .masthead.compact .masthead-brand { font-size: clamp(2.35rem, 4.5vw, 3.6rem); }
 .masthead-wordmark { display: grid; gap: .18rem; }
 .masthead h1 { margin: 0; color: #000; font: 400 1em/1 Rasputin, Georgia, serif; letter-spacing: -.065em; }
-.catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; }
+.catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; letter-spacing: 12px; }
 .masthead-butterfly { width: auto; height: calc(1em + 1.23rem); }
 @media (prefers-reduced-motion: reduce) { .masthead, .masthead-brand { transition: none; } }
 h2 { font-family: Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0; }
