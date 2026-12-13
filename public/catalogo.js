@@ -30,11 +30,23 @@ const activeSelection = () => products.filter(item => Object.hasOwn(draft, item.
 
 function showCartDetails(open) {
   byId('cart-detail').hidden = !open;
+  byId('cart-overlay').hidden = !open;
+  byId('carrito').classList.toggle('cart-expanded', open);
+  byId('catalog-main').inert = open;
   byId('view-cart').setAttribute('aria-expanded', open);
   byId('view-cart').textContent = open ? 'Ocultar' : 'Ver todos';
 }
 
+function dismissCartDetails() {
+  showCartDetails(false);
+  byId('view-cart').focus();
+}
+
 byId('view-cart').onclick = () => showCartDetails(byId('cart-detail').hidden);
+byId('cart-overlay').onclick = dismissCartDetails;
+byId('carrito').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !byId('cart-detail').hidden) dismissCartDetails();
+});
 byId('remove-single').onclick = () => {
   const [item] = activeSelection();
   if (item) changeQuantity(item, 0);

@@ -4,7 +4,7 @@ export default function Catalogo() {
   return (
     <>
       <header className="masthead" id="masthead"><div className="shell"><h1>Bishú</h1></div></header>
-      <main className="shell">
+      <main className="shell" id="catalog-main">
         <p className="catalog-description">Joyería y accesorios</p>
         <section aria-label="Productos">
           <nav id="filters" aria-label="Categorías"></nav>
@@ -12,6 +12,7 @@ export default function Catalogo() {
         </section>
         <p id="status" role="status" className="status"></p>
       </main>
+      <div id="cart-overlay" aria-hidden="true" hidden />
       <footer id="carrito" aria-labelledby="cart-title">
         <div className="shell">
           <section id="cart-detail" aria-label="Productos seleccionados" hidden>
