@@ -10,17 +10,17 @@
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #f6f8f3; font: 1rem/1.5 system-ui, sans-serif; }
 .shell { width: min(1120px, calc(100% - 40px)); margin: auto; }
-main { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
+main { padding-top: .85rem; padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
 .masthead { position: sticky; top: 0; z-index: 1; background: #f6f8f3; padding: 1.2rem 0 .65rem; border-bottom: 1px solid transparent; transition: padding 180ms ease, border-color 180ms ease; }
 .masthead.compact { padding: .58rem 0; border-color: var(--line); }
-.catalog-description { margin: .45rem 0 1.6rem; color: var(--muted); }
-h1, h2 { font-family: Georgia, serif; font-weight: 400; }
-h1 { color: var(--primary); font-style: italic; font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.065em; margin: 0; transition: font-size 180ms ease; }
-.masthead.compact h1 { font-size: clamp(2.35rem, 4.5vw, 3.6rem); }
-.masthead h1 { display: flex; align-items: center; gap: .22em; color: #000; font-family: Rasputin, Georgia, serif; font-style: normal; }
-.masthead-butterfly { width: .85em; height: auto; }
-@media (prefers-reduced-motion: reduce) { .masthead, .masthead h1 { transition: none; } }
-h2 { font-size: 2rem; margin: 0; }
+.masthead-brand { display: flex; align-items: center; gap: .22em; font-size: clamp(2.8rem, 6vw, 4.6rem); transition: font-size 180ms ease; }
+.masthead.compact .masthead-brand { font-size: clamp(2.35rem, 4.5vw, 3.6rem); }
+.masthead-wordmark { display: grid; gap: .18rem; }
+.masthead h1 { margin: 0; color: #000; font: 400 1em/1 Rasputin, Georgia, serif; letter-spacing: -.065em; }
+.catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; }
+.masthead-butterfly { width: auto; height: calc(1em + 1.23rem); }
+@media (prefers-reduced-motion: reduce) { .masthead, .masthead-brand { transition: none; } }
+h2 { font-family: Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
 button { font: inherit; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 8px; min-height: 42px; padding: .38rem .8rem; }
 button { appearance: none; -webkit-appearance: none; -webkit-text-fill-color: currentColor; cursor: pointer; }

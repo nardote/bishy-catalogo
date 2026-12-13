@@ -5,12 +5,15 @@ export default function Catalogo() {
   return (
     <>
       <header className="masthead" id="masthead">
-        <div className="shell">
-          <h1><Image className="masthead-butterfly" src="/imagenes/mariposa-bishu.webp" alt="" width={1599} height={1280} sizes="64px" loading="eager" /> Bishú</h1>
+        <div className="shell masthead-brand">
+          <Image className="masthead-butterfly" src="/imagenes/mariposa-bishu.webp" alt="" width={1599} height={1280} sizes="120px" loading="eager" />
+          <div className="masthead-wordmark">
+            <h1>Bishú</h1>
+            <p className="catalog-description">ACCESORIOS</p>
+          </div>
         </div>
       </header>
       <main className="shell" id="catalog-main">
-        <p className="catalog-description">ACCESORIOS</p>
         <section aria-label="Productos">
           <nav id="filters" aria-label="Categorías"></nav>
           <div id="products"></div>
