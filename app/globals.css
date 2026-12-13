@@ -13,12 +13,12 @@ body { margin: 0; color: var(--ink); background: #f6f8f3; font: 1rem/1.5 system-
 main { padding-top: .85rem; padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
 .masthead { position: sticky; top: 0; z-index: 1; background: #f6f8f3; padding: 1.2rem 0 .65rem; border-bottom: 1px solid transparent; transition: padding 180ms ease, border-color 180ms ease; }
 .masthead.compact { padding: .58rem 0; border-color: var(--line); }
-.masthead-brand { display: flex; align-items: center; gap: .22em; font-size: clamp(2.8rem, 6vw, 4.6rem); transition: font-size 180ms ease; }
-.masthead.compact .masthead-brand { font-size: clamp(2.35rem, 4.5vw, 3.6rem); }
+.masthead-brand { display: flex; align-items: center; gap: .22em; font-size: 77px; transition: font-size 180ms ease; }
+.masthead.compact .masthead-brand { font-size: 44px; }
 .masthead-wordmark { display: grid; gap: .18rem; }
 .masthead h1 { margin: 0; color: #000; font: 400 1em/1 Rasputin, Georgia, serif; letter-spacing: -.065em; }
 .catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; letter-spacing: 12px; }
-.masthead-butterfly { width: auto; height: calc(1em + 1.23rem); }
+.masthead-butterfly { min-width: 0; width: auto; height: calc(1em + 1.23rem); object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .masthead, .masthead-brand { transition: none; } }
 h2 { font-family: Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
