@@ -37,10 +37,8 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
 .product-photo.conjuntos { background-position: 100% 100%; }
 .product > button, .product > .quantity-controls { grid-area: 2 / 1; }
 .product > button { width: 100%; margin: 0; border-radius: 0; }
-.product > .quantity-controls { margin-inline: .85rem; }
-.quantity-controls { padding-inline: .32rem; border-radius: 8px; background: rgba(255,255,255,.94); display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.15rem, auto) minmax(0, 1fr) minmax(0, 1fr); gap: .18rem; align-items: center; text-align: center; }
-.quantity-controls button { min-width: 0; padding: 0; color: var(--primary); font-weight: 650; }
-.quantity-controls button:not(.discard) { min-height: 32px; margin-block: 5px; }
+.quantity-controls { padding: 5px; background: white; display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.15rem, auto) minmax(0, 1fr) minmax(0, 1fr); gap: .18rem; align-items: center; text-align: center; }
+.quantity-controls button { min-width: 0; min-height: 32px; padding: 0; color: var(--primary); font-weight: 650; }
 .quantity-controls button:disabled { visibility: hidden; }
 .quantity-controls output { font-variant-numeric: tabular-nums; }
 .product .discard { display: grid; place-items: center; border: 0; background: transparent; color: var(--primary); }
@@ -72,7 +70,6 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
   .shell { width: calc(100% - 24px); }
   #products { gap: .55rem; }
   .product-summary { padding: .55rem .55rem 6rem; }
-  .product > .quantity-controls { margin-inline: .55rem; }
   .cart-bar { align-items: end; }
   .cart-actions { flex-direction: column-reverse; }
 }
