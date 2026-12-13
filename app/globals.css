@@ -28,7 +28,7 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
 .product .price { color: var(--primary); font-weight: 650; }
 .product-image { position: absolute; grid-area: 1 / 1 / 2 / 2; z-index: -2; inset: 0; overflow: hidden; }
 .product-photo { background: var(--primary-soft) url('/imagenes/catalogo.jpg') no-repeat; background-size: 300% 200%; }
-.product-photo-file { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.product-photo-file { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% calc(100% - -17px); }
 .product-photo.collares { background-position: 0 0; }
 .product-photo.llaveros { background-position: 50% 0; }
 .product-photo.aros { background-position: 100% 0; }
