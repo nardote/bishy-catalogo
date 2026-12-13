@@ -17,9 +17,10 @@ main { padding-top: .85rem; padding-bottom: calc(10.5rem + env(safe-area-inset-b
 .masthead.compact .masthead-brand { font-size: 44px; }
 .masthead-wordmark { display: grid; gap: .18rem; }
 .masthead h1 { margin: 0; color: #000; font: 400 1em/1 Rasputin, Georgia, serif; letter-spacing: -.065em; }
-.catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; letter-spacing: 12px; }
+.catalog-description { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.05rem; letter-spacing: 12px; transition: letter-spacing 180ms ease; }
+.masthead.compact .catalog-description { letter-spacing: 3px; }
 .masthead-butterfly { min-width: 0; width: auto; height: calc(1em + 1.23rem); object-fit: contain; }
-@media (prefers-reduced-motion: reduce) { .masthead, .masthead-brand { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .masthead, .masthead-brand, .catalog-description { transition: none; } }
 h2 { font-family: Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
 button { font: inherit; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 8px; min-height: 42px; padding: .38rem .8rem; }
