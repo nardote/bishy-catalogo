@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Rasputin;
+  src: url('/fonts/rasputin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root { color-scheme: light; --ink: #212a24; --primary: #c33a64; --primary-soft: #f7e3ea; --line: #d9dfd8; --muted: #4d5d52; }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: #f6f8f3; font: 1rem/1.5 system-ui, sans-serif; }
@@ -9,7 +17,7 @@ main { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
 h1, h2 { font-family: Georgia, serif; font-weight: 400; }
 h1 { color: var(--primary); font-style: italic; font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.065em; margin: 0; transition: font-size 180ms ease; }
 .masthead.compact h1 { font-size: clamp(2.35rem, 4.5vw, 3.6rem); }
-.masthead h1 { display: flex; align-items: center; gap: .22em; }
+.masthead h1 { display: flex; align-items: center; gap: .22em; font-family: Rasputin, Georgia, serif; font-style: normal; }
 .masthead-butterfly { width: .85em; height: auto; }
 @media (prefers-reduced-motion: reduce) { .masthead, .masthead h1 { transition: none; } }
 h2 { font-size: 2rem; margin: 0; }
