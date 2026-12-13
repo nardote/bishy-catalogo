@@ -143,7 +143,7 @@ function render() {
     const imageCategory = photoCategory(item);
     const image = node('div', '', 'product-image product-photo ' + imageCategory);
     if (item.imagen) {
-      const photo = node('img', '', 'product-image product-photo-file');
+      const photo = node('img', '', 'product-photo-file');
       photo.alt = item.name;
       photo.loading = 'lazy';
       photo.addEventListener('error', () => photo.remove(), {once:true});
