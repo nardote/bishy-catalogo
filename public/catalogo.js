@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const money = new Intl.NumberFormat('es-AR', {style:'currency', currency:'ARS', maximumFractionDigits:0});
-const categories = ['Todos', 'Collares', 'Llaveros', 'Aros', 'Pulseras', 'Anillos', 'Otros'];
+const categories = ['Todos', 'Collares', 'Llaveros', 'Aros', 'Pulseras', 'Anillos'];
 let products = [];
 let category = 'Todos';
 let busy = false;
