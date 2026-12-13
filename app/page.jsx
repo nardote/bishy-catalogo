@@ -6,7 +6,7 @@ export default function Catalogo() {
     <>
       <header className="masthead" id="masthead">
         <div className="shell">
-          <h1>Bishú <Image className="masthead-butterfly" src="/imagenes/mariposa-bishu.webp" alt="" width={1599} height={1280} sizes="64px" loading="eager" /></h1>
+          <h1><Image className="masthead-butterfly" src="/imagenes/mariposa-bishu.webp" alt="" width={1599} height={1280} sizes="64px" loading="eager" /> Bishú</h1>
         </div>
       </header>
       <main className="shell" id="catalog-main">
