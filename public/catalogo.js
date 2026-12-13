@@ -133,6 +133,17 @@ function photoCategory(item) {
   return item.category.toLowerCase();
 }
 
+function discardButton(item, label) {
+  const button = node('button', '', 'discard');
+  button.setAttribute('aria-label', label);
+  button.disabled = busy;
+  button.onclick = () => changeQuantity(item, 0);
+  const icon = node('span', '', 'trash');
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
+  return button;
+}
+
 function render() {
   renderFilters();
   const visible = products.filter(item => category === 'Todos' || item.category === category);
@@ -153,11 +164,8 @@ function render() {
     row.append(summary, image);
     const quantity = draft[item.id] ?? 0;
     if (quantity > 0 && item.available <= 1) {
-      const remove = node('button', 'Quitar de mi selección');
+      const remove = discardButton(item, 'Quitar de mi selección: ' + item.name);
       remove.id = 'remove-' + item.id;
-      remove.setAttribute('aria-label', 'Quitar de mi selección: ' + item.name);
-      remove.disabled = busy;
-      remove.onclick = () => changeQuantity(item, 0, 'buy-' + item.id);
       row.append(remove);
     } else if (quantity > 0) {
       const controls = node('div', '', 'quantity-controls');
@@ -179,14 +187,7 @@ function render() {
       increment.disabled = busy || quantity >= item.available;
       increment.onclick = () => changeQuantity(item, quantity + 1, increment.id);
 
-      const discard = node('button', '', 'discard');
-      discard.setAttribute('aria-label', 'Descartar selección de ' + item.name);
-      discard.disabled = busy;
-      discard.onclick = () => changeQuantity(item, 0);
-      const trash = node('span', '', 'trash');
-      trash.setAttribute('aria-hidden', 'true');
-      discard.append(trash);
-
+      const discard = discardButton(item, 'Descartar selección de ' + item.name);
       controls.append(decrement, amount, increment, discard);
       row.append(controls);
     } else {
