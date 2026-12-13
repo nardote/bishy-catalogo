@@ -1,9 +1,14 @@
+import Image from 'next/image';
 import Script from 'next/script';
 
 export default function Catalogo() {
   return (
     <>
-      <header className="masthead" id="masthead"><div className="shell"><h1>Bishú</h1></div></header>
+      <header className="masthead" id="masthead">
+        <div className="shell">
+          <h1>Bishú <Image className="masthead-butterfly" src="/imagenes/mariposa-bishu.webp" alt="" width={1599} height={1280} sizes="64px" loading="eager" /></h1>
+        </div>
+      </header>
       <main className="shell" id="catalog-main">
         <p className="catalog-description">Joyería y accesorios</p>
         <section aria-label="Productos">
