@@ -150,10 +150,7 @@ function render() {
       photo.src = item.imagen;
       image.append(photo);
     }
-    const availability = item.available
-      ? item.available + (item.available === 1 ? ' disponible' : ' disponibles')
-      : 'Sin stock';
-    row.append(summary, image, node('p', item.stockPending ? 'Stock a confirmar' : availability, 'availability'));
+    row.append(summary, image);
     const quantity = draft[item.id] ?? 0;
     if (quantity > 0) {
       const controls = node('div', '', 'quantity-controls');
