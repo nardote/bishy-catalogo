@@ -10,7 +10,7 @@ export default function Catalogo() {
         </div>
       </header>
       <main className="shell" id="catalog-main">
-        <p className="catalog-description">Joyería y accesorios</p>
+        <p className="catalog-description">ACCESORIOS</p>
         <section aria-label="Productos">
           <nav id="filters" aria-label="Categorías"></nav>
           <div id="products"></div>
