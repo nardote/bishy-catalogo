@@ -166,11 +166,15 @@ function render() {
       const amount = node('output', String(quantity));
       amount.setAttribute('aria-label', 'Unidades seleccionadas');
 
-      const increment = node('button', '+');
-      increment.id = 'increase-' + item.id;
-      increment.setAttribute('aria-label', 'Agregar una unidad');
-      increment.disabled = busy || quantity >= item.available;
-      increment.onclick = () => changeQuantity(item, quantity + 1, increment.id);
+      controls.append(decrement, amount);
+      if (item.available > 1) {
+        const increment = node('button', '+');
+        increment.id = 'increase-' + item.id;
+        increment.setAttribute('aria-label', 'Agregar una unidad');
+        increment.disabled = busy || quantity >= item.available;
+        increment.onclick = () => changeQuantity(item, quantity + 1, increment.id);
+        controls.append(increment);
+      }
 
       const discard = node('button', '', 'discard');
       discard.setAttribute('aria-label', 'Descartar selección de ' + item.name);
@@ -180,14 +184,14 @@ function render() {
       trash.setAttribute('aria-hidden', 'true');
       discard.append(trash);
 
-      controls.append(decrement, amount, increment, discard);
+      controls.append(discard);
       row.append(controls);
     } else {
       const button = node('button', 'Lo quiero', 'primary');
       button.id = 'buy-' + item.id;
       button.setAttribute('aria-label', 'Lo quiero: ' + item.name);
       button.disabled = busy || !item.available;
-      button.onclick = () => changeQuantity(item, 1, 'increase-' + item.id);
+      button.onclick = () => changeQuantity(item, 1, (item.available > 1 ? 'increase-' : 'decrease-') + item.id);
       row.append(button);
     }
     return row;
