@@ -28,13 +28,43 @@ function rememberSelection() {
 const activeSelection = () => products.filter(item => Object.hasOwn(draft, item.id))
   .map(item => ({...item, quantity:draft[item.id]}));
 
-function showCartDetails(open) {
+const cart = byId('carrito');
+let cartAnimation;
+let cartClosing = false;
+
+function setCartDetails(open) {
   byId('cart-detail').hidden = !open;
   byId('cart-overlay').hidden = !open;
-  byId('carrito').classList.toggle('cart-expanded', open);
+  cart.classList.toggle('cart-expanded', open);
   byId('catalog-main').inert = open;
   byId('view-cart').setAttribute('aria-expanded', open);
   byId('view-cart').textContent = open ? 'Ocultar' : 'Ver todos';
+}
+
+function showCartDetails(open) {
+  const expanded = !byId('cart-detail').hidden;
+  if (open === expanded || cartClosing) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = open ? 'translateY(100%)' : getComputedStyle(cart).transform;
+  cartAnimation?.cancel();
+  if (reduceMotion) {
+    setCartDetails(open);
+    return;
+  }
+
+  if (open) setCartDetails(true);
+  cartClosing = !open;
+  cartAnimation = cart.animate(
+    [{transform: start}, {transform: open ? 'translateY(0)' : 'translateY(100%)'}],
+    {duration: 300, easing: open ? 'ease-out' : 'ease-in', fill:'both'}
+  );
+  const animation = cartAnimation;
+  animation.finished.then(() => {
+    if (!open) setCartDetails(false);
+    cartClosing = false;
+    cartAnimation = undefined;
+    animation.cancel();
+  }, () => {});
 }
 
 function dismissCartDetails() {
@@ -44,7 +74,7 @@ function dismissCartDetails() {
 
 byId('view-cart').onclick = () => showCartDetails(byId('cart-detail').hidden);
 byId('cart-overlay').onclick = dismissCartDetails;
-byId('carrito').addEventListener('keydown', event => {
+cart.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !byId('cart-detail').hidden) dismissCartDetails();
 });
 byId('remove-single').onclick = () => {
