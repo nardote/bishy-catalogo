@@ -17,12 +17,12 @@ export default function Catalogo() {
         <div className="shell">
           <section id="cart-detail" aria-label="Productos seleccionados" hidden>
             <ul id="cart-items"></ul>
-            <p id="total"></p>
           </section>
           <div className="cart-bar">
             <div className="cart-summary">
               <h2 id="cart-title">Tu selección</h2>
               <p id="cart-summary" aria-live="polite">Sin productos</p>
+              <p id="total" hidden></p>
             </div>
             <div className="cart-actions">
               <button id="remove-single" hidden>Quitar</button>

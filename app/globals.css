@@ -63,7 +63,8 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
 .cart-item-info { min-width: 0; overflow-wrap: anywhere; }
 #cart-items strong { display: block; }
 .line-detail { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; justify-content: space-between; }
-#total { padding-top: .7rem; border-top: 1px solid var(--line); font-weight: 700; margin-bottom: 0; }
+#total { font-weight: 700; }
+#carrito:not(.cart-expanded) #total, #carrito.cart-expanded #cart-title { display: none; }
 .status:not(:empty) { position: fixed; bottom: calc(10rem + env(safe-area-inset-bottom)); z-index: 3; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: .65rem 1rem; border-radius: 10px; width: max-content; max-width: calc(100% - 2rem); margin: 0; pointer-events: none; }
 @media (max-width: 1010px) { #products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { #products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
