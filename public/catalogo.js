@@ -142,8 +142,14 @@ function render() {
     summary.append(node('h3', item.name), node('p', money.format(item.price), 'price'));
     const imageCategory = photoCategory(item);
     const image = node('div', '', 'product-image product-photo ' + imageCategory);
-    image.setAttribute('role', 'img');
-    image.setAttribute('aria-label', 'Imagen ilustrativa de ' + imageCategory);
+    if (item.imagen) {
+      const photo = node('img', '', 'product-image product-photo-file');
+      photo.alt = item.name;
+      photo.loading = 'lazy';
+      photo.addEventListener('error', () => photo.remove(), {once:true});
+      photo.src = item.imagen;
+      image.append(photo);
+    }
     const availability = item.available
       ? item.available + (item.available === 1 ? ' disponible' : ' disponibles')
       : 'Sin stock';

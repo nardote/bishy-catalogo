@@ -29,6 +29,7 @@ nav button[aria-pressed="true"], .primary { color: white; background: var(--prim
 .product .availability { color: var(--muted); margin: 0; font-size: .875rem; }
 .product-image { position: absolute; z-index: -2; top: 50%; left: 50%; height: 100%; min-width: 100%; aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
 .product-photo { background: var(--primary-soft) url('/imagenes/catalogo.jpg') no-repeat; background-size: 300% 200%; }
+.product-photo-file { width: 100%; object-fit: cover; }
 .product-photo.collares { background-position: 0 0; }
 .product-photo.llaveros { background-position: 50% 0; }
 .product-photo.aros { background-position: 100% 0; }
