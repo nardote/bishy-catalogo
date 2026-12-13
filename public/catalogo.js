@@ -29,11 +29,12 @@ const activeSelection = () => products.filter(item => Object.hasOwn(draft, item.
   .map(item => ({...item, quantity:draft[item.id]}));
 
 const cart = byId('carrito');
+const cartDetail = byId('cart-detail');
 let cartAnimation;
 let cartClosing = false;
 
 function setCartDetails(open) {
-  byId('cart-detail').hidden = !open;
+  cartDetail.hidden = !open;
   byId('cart-overlay').hidden = !open;
   cart.classList.toggle('cart-expanded', open);
   byId('catalog-main').inert = open;
@@ -42,21 +43,24 @@ function setCartDetails(open) {
 }
 
 function showCartDetails(open) {
-  const expanded = !byId('cart-detail').hidden;
+  const expanded = !cartDetail.hidden;
   if (open === expanded || cartClosing) return;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = open ? 'translateY(100%)' : getComputedStyle(cart).transform;
+  const currentTransform = cartAnimation ? getComputedStyle(cart).transform : null;
   cartAnimation?.cancel();
+  cartAnimation = undefined;
   if (reduceMotion) {
     setCartDetails(open);
     return;
   }
 
   if (open) setCartDetails(true);
+  const travel = `translate3d(0, ${cartDetail.getBoundingClientRect().height}px, 0)`;
+  const rest = 'translate3d(0, 0, 0)';
   cartClosing = !open;
   cartAnimation = cart.animate(
-    [{transform: start}, {transform: open ? 'translateY(0)' : 'translateY(100%)'}],
-    {duration: 300, easing: open ? 'ease-out' : 'ease-in', fill:'both'}
+    [{transform: currentTransform ?? (open ? travel : rest)}, {transform: open ? rest : travel}],
+    {duration: 300, easing: open ? 'cubic-bezier(0.16, 1, 0.3, 1)' : 'cubic-bezier(0.55, 0, 1, 0.45)', fill:'both'}
   );
   const animation = cartAnimation;
   animation.finished.then(() => {
@@ -69,13 +73,13 @@ function showCartDetails(open) {
 
 function dismissCartDetails() {
   showCartDetails(false);
-  byId('view-cart').focus();
+  byId('view-cart').focus({preventScroll:true});
 }
 
-byId('view-cart').onclick = () => showCartDetails(byId('cart-detail').hidden);
+byId('view-cart').onclick = () => showCartDetails(cartDetail.hidden);
 byId('cart-overlay').onclick = dismissCartDetails;
 cart.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('cart-detail').hidden) dismissCartDetails();
+  if (event.key === 'Escape' && !cartDetail.hidden) dismissCartDetails();
 });
 byId('remove-single').onclick = () => {
   const [item] = activeSelection();
